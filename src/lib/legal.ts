@@ -1,3 +1,5 @@
+import { BUSINESS_ADDRESS, LEGAL_OWNER } from './site'
+
 export type LegalBlock = {
   heading: string
   paragraphs?: string[]
@@ -13,8 +15,11 @@ export type LegalPage = {
   blocks: LegalBlock[]
 }
 
-const UPDATED = '30 August 2026'
+const UPDATED = '9 December 2026'
 const LEGAL_EMAIL = 'legal@onsoftware.uk'
+const WHO_WE_ARE =
+  `ONSoftware is a trading name of ${LEGAL_OWNER}, a sole trader. References to "ONSoftware", "we" and "us" mean ${LEGAL_OWNER} trading as ONSoftware.` +
+  (BUSINESS_ADDRESS ? ` Address for documents: ${BUSINESS_ADDRESS}.` : '')
 const PRODUCTS_EMAIL = 'products@onsoftware.uk'
 
 export const LEGAL_PAGES: LegalPage[] = [
@@ -29,7 +34,8 @@ export const LEGAL_PAGES: LegalPage[] = [
       {
         heading: '1. Who this notice applies to',
         paragraphs: [
-          'ONSoftware is the name used for the software services available through onsoftware.uk and product subdomains such as sellerhq.onsoftware.uk. This notice applies to visitors, account holders, prospective customers and people who contact us.',
+          WHO_WE_ARE,
+          `${LEGAL_OWNER} is the controller of personal data processed through onsoftware.uk and ONSoftware products such as SellerHQ (sellerhq.onsoftware.uk). This notice applies to visitors, account holders, prospective customers and people who contact us.`,
           `Privacy and data-protection enquiries can be sent to ${LEGAL_EMAIL}.`,
         ],
       },
@@ -64,7 +70,7 @@ export const LEGAL_PAGES: LegalPage[] = [
       {
         heading: '5. Service providers and data sharing',
         paragraphs: [
-          'We use specialist service providers to operate the services. Depending on the product and feature, these may include Supabase for application database/authentication infrastructure, Stripe for payment processing and Vercel for web hosting and deployment. Those providers process information under their own contractual and privacy obligations.',
+          'We use specialist service providers to operate the services. Depending on the product and feature, these may include Supabase for application database, authentication and file storage, Stripe for payment processing, Vercel for web hosting and deployment, Resend for sending account and service emails, and Sentry for error monitoring where it is enabled. Those providers process information under their own contractual and privacy obligations.',
           'We do not sell personal data. We may disclose information where required by law, to protect the security or rights of users and ONSoftware, or as part of a legitimate business reorganisation subject to appropriate safeguards.',
         ],
       },
@@ -114,7 +120,7 @@ export const LEGAL_PAGES: LegalPage[] = [
     updated: UPDATED,
     product: 'ONSoftware',
     intro:
-      'These terms apply to use of the public ONSoftware hub at onsoftware.uk. Product accounts and subscriptions are subject to additional product terms.',
+      `These terms apply to use of the public ONSoftware hub at onsoftware.uk, operated by ${LEGAL_OWNER} trading as ONSoftware. Product accounts and subscriptions are subject to additional product terms.`,
     blocks: [
       {
         heading: '1. Using the website',
@@ -160,7 +166,7 @@ export const LEGAL_PAGES: LegalPage[] = [
     updated: UPDATED,
     product: 'SellerHQ',
     intro:
-      'These terms govern creation of a SellerHQ account and use of the SellerHQ service, including free and paid plans.',
+      `These terms govern creation of a SellerHQ account and use of the SellerHQ service, including free and paid plans. SellerHQ is provided by ${LEGAL_OWNER} trading as ONSoftware.`,
     blocks: [
       {
         heading: '1. The SellerHQ service',

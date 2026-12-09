@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://onsoftware.uk/sitemap.xml
+Sitemap: https://www.onsoftware.uk/sitemap.xml
