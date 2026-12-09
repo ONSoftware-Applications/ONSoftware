@@ -12,8 +12,8 @@ import { dirname, join } from 'node:path'
 const DIST_DIR = 'dist'
 const SITE_URL = 'https://www.onsoftware.uk'
 const SITE_NAME = 'ONSoftware'
-const ONSOFTWARE_IMAGE = `${SITE_URL}/brand/onsoftware-logo.webp`
-const SELLERHQ_IMAGE = `${SITE_URL}/brand/sellerhq-logo.webp`
+const ONSOFTWARE_IMAGE = `${SITE_URL}/brand/onsoftware-og.png`
+const SELLERHQ_IMAGE = `${SITE_URL}/brand/sellerhq-og.png`
 const LEGAL_OWNER = 'Oliver Nadin'
 
 const title = (page) => (page ? `${page} — ${SITE_NAME}` : SITE_NAME)
@@ -138,7 +138,7 @@ function applyMeta(baseHtml, route) {
   html = replaceOrInsert(html, /<meta\s+property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${canonical}" />`)
   html = replaceOrInsert(html, /<meta\s+property=["']og:image["'][^>]*>/i, `<meta property="og:image" content="${image}" />`)
   html = replaceOrInsert(html, /<meta\s+property=["']og:image:alt["'][^>]*>/i, `<meta property="og:image:alt" content="${imageAlt}" />`)
-  html = replaceOrInsert(html, /<meta\s+name=["']twitter:card["'][^>]*>/i, `<meta name="twitter:card" content="${route.card ?? 'summary'}" />`)
+  html = replaceOrInsert(html, /<meta\s+name=["']twitter:card["'][^>]*>/i, `<meta name="twitter:card" content="${route.card ?? 'summary_large_image'}" />`)
   html = replaceOrInsert(html, /<meta\s+name=["']twitter:title["'][^>]*>/i, `<meta name="twitter:title" content="${t}" />`)
   html = replaceOrInsert(html, /<meta\s+name=["']twitter:description["'][^>]*>/i, `<meta name="twitter:description" content="${d}" />`)
   html = replaceOrInsert(html, /<meta\s+name=["']twitter:image["'][^>]*>/i, `<meta name="twitter:image" content="${image}" />`)

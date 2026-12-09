@@ -23,7 +23,7 @@ function absoluteAssetUrl(asset: string): string {
   return `${SITE_URL}${asset.startsWith('/') ? asset : `/${asset}`}`
 }
 
-export default function PageMeta({ title, description, image = BRAND_ASSETS.logo }: PageMetaProps) {
+export default function PageMeta({ title, description, image = BRAND_ASSETS.og }: PageMetaProps) {
   const { pathname } = useLocation()
 
   useEffect(() => {
