@@ -3,7 +3,7 @@ export const SITE_TAGLINE = 'Tools. Automate. Succeed.'
 export const SITE_DESCRIPTION =
   'ONSoftware builds focused digital tools that remove repetitive admin, organise real workflows and give independent businesses more control. Home of SellerHQ.'
 
-export const SITE_URL = 'https://onsoftware.uk'
+export const SITE_URL = 'https://www.onsoftware.uk'
 export const APP_URL = 'https://sellerhq.onsoftware.uk'
 
 export const CONTACT_EMAILS = {
@@ -25,3 +25,10 @@ export const BRAND_ASSETS = {
 } as const
 
 export const COMPANY_YEAR = 2026
+
+// Trading-name disclosure: ONSoftware is a business name, not a company.
+// The owner's name and an address for documents must be shown wherever the
+// business name is used. Set BUSINESS_ADDRESS once a service address exists.
+export const LEGAL_OWNER = 'Oliver Nadin'
+export const TRADING_STATEMENT = `ONSoftware is a trading name of ${LEGAL_OWNER}, a sole trader.`
+export const BUSINESS_ADDRESS = ''

@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 
 const DIST_DIR = 'dist'
-const SITE_URL = 'https://onsoftware.uk'
+const SITE_URL = 'https://www.onsoftware.uk'
 const SELLERHQ_IMAGE = `${SITE_URL}/brand/sellerhq-logo.webp`
 
 const routes = [

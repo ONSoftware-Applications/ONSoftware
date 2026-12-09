@@ -4,10 +4,12 @@ import BrandMark from './BrandMark'
 import {
   APP_URL,
   BRAND_ASSETS,
+  BUSINESS_ADDRESS,
   COMPANY_YEAR,
   CONTACT_EMAILS,
   SITE_NAME,
   SITE_TAGLINE,
+  TRADING_STATEMENT,
 } from '../lib/site'
 
 const NAV_LINKS = [
@@ -190,7 +192,10 @@ function Footer() {
         </div>
 
         <div className="ons-footer__bottom">
-          <span>© {COMPANY_YEAR} {SITE_NAME}. All rights reserved.</span>
+          <span>
+            © {COMPANY_YEAR} {SITE_NAME}. All rights reserved. {TRADING_STATEMENT}
+            {BUSINESS_ADDRESS ? ` ${BUSINESS_ADDRESS}.` : ''}
+          </span>
           <span className="ons-footer__badge"><span className="ons-signal">SellerHQ available</span> · Built in the UK</span>
         </div>
       </div>
