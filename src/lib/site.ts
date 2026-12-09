@@ -21,7 +21,8 @@ export const BRAND_ASSETS = {
   mark: '/brand/onsoftware-mark.webp',
   sellerHqLogo: '/brand/sellerhq-logo.webp',
   sellerHqMark: '/brand/sellerhq-mark.webp',
-  sellerHqOg: '/brand/sellerhq-logo.webp',
+  sellerHqOg: '/brand/sellerhq-og.png',
+  og: '/brand/onsoftware-og.png',
 } as const
 
 export const COMPANY_YEAR = 2026
