@@ -3,6 +3,7 @@ import PageMeta, { pageTitle } from '../components/PageMeta'
 import Cta from '../components/Cta'
 import Faq from '../components/Faq'
 import PricingTable from '../components/PricingTable'
+import FoundingBanner from '../components/FoundingBanner'
 import { APP_URL, BRAND_ASSETS } from '../lib/site'
 
 const WORKFLOWS = [
@@ -92,9 +93,9 @@ export default function SellerHQ() {
         <div className="ons-container ons-hero__inner">
           <div>
             <p className="ons-eyebrow">SellerHQ by ONSoftware</p>
-            <h1 className="ons-hero__title ons-h1">Inventory. Organize. Grow.</h1>
+            <h1 className="ons-hero__title ons-h1">Your real profit, before HMRC asks.</h1>
             <p className="ons-hero__lead">
-              SellerHQ is the back office for resellers who need more than a marketplace account and less than an enterprise system. Track the stock, money and admin behind every listing from one product record.
+              SellerHQ is the back office for UK resellers on Vinted, eBay, Depop and Etsy. Log what you paid, record the sale, and SellerHQ works out fees, profit, expenses and a UK tax estimate, so the numbers are ready whenever you need them.
             </p>
             <div className="ons-hero__cta">
               <a className="ons-btn ons-btn--light ons-btn--lg" href={`${APP_URL}/register`}>Start free on Basic →</a>
@@ -120,6 +121,7 @@ export default function SellerHQ() {
             <h2 className="ons-h2">Marketplaces help you sell. They do not run the rest of the business.</h2>
           </div>
           <div className="ons-prose">
+            <p>Since 2024, marketplaces have reported sellers who make 30 or more sales, or about £1,700, in a year to HMRC. If you buy stock to resell, you need to know what you actually made, not just what landed in your account.</p>
             <p>Once reselling grows beyond a few items, the operational record usually fragments: purchase costs in one sheet, listings on several marketplaces, receipts elsewhere, sales in messages, and tax figures reconstructed later.</p>
             <p>SellerHQ sits behind the marketplaces. It is deliberately designed around the lifecycle of the item and the business records around it, so the information entered during normal work can feed the reports and calculations you need later.</p>
           </div>
@@ -168,6 +170,7 @@ export default function SellerHQ() {
             <h2 className="ons-h2">Start free. Upgrade for capacity and deeper operations.</h2>
             <p className="ons-lead">The higher plans show what becomes available as your stock volume, reporting needs or team grows.</p>
           </div>
+          <FoundingBanner />
           <PricingTable />
           <div className="ons-center" style={{ marginTop: 28 }}>
             <Link className="ons-btn ons-btn--secondary" to="/products/sellerhq/pricing">Full billing details →</Link>

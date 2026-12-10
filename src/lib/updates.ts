@@ -8,6 +8,20 @@ export type ProductUpdate = {
 
 export const UPDATES: ProductUpdate[] = [
   {
+    date: '10 December 2026',
+    title: 'Founding member offer, annual savings and a free profit calculator',
+    product: 'SellerHQ',
+    summary:
+      'The first 25 people to upgrade to a monthly paid plan get 20% off for as long as they stay subscribed, annual billing now includes one month free, and a free reseller profit calculator is live.',
+    details: [
+      'Founding member offer: 20% off monthly Growing, Pro or Business, applied automatically at checkout while spots remain.',
+      'Annual billing now charges 11 months for 12.',
+      'New free profit calculator for Vinted, eBay, Depop and Etsy with up-to-date UK seller fees.',
+      'SellerHQ now prompts you before you reach your plan’s product limit.',
+      'Forgot password and branded account emails.',
+    ],
+  },
+  {
     date: '30 August 2026',
     title: 'ONSoftware launch hub prepared for SellerHQ',
     product: 'ONSoftware',

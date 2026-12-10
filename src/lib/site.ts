@@ -5,6 +5,8 @@ export const SITE_DESCRIPTION =
 
 export const SITE_URL = 'https://www.onsoftware.uk'
 export const APP_URL = 'https://sellerhq.onsoftware.uk'
+// Public, read-only founding-offer status (spots left). No user data.
+export const FOUNDING_OFFER_URL = 'https://wpizdyoswiotllrsxqkt.supabase.co/functions/v1/founding-offer'
 
 export const CONTACT_EMAILS = {
   admin: 'admin@onsoftware.uk',

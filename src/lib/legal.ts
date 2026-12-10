@@ -70,7 +70,7 @@ export const LEGAL_PAGES: LegalPage[] = [
       {
         heading: '5. Service providers and data sharing',
         paragraphs: [
-          'We use specialist service providers to operate the services. Depending on the product and feature, these may include Supabase for application database, authentication and file storage, Stripe for payment processing, Vercel for web hosting and deployment, Resend for sending account and service emails, and Sentry for error monitoring where it is enabled. Those providers process information under their own contractual and privacy obligations.',
+          'We use specialist service providers to operate the services. Depending on the product and feature, these may include Supabase for application database, authentication and file storage, Stripe for payment processing, Vercel for web hosting, deployment and cookieless page-view analytics, Resend for sending account and service emails, and Sentry for error monitoring where it is enabled. Those providers process information under their own contractual and privacy obligations.',
           'We do not sell personal data. We may disclose information where required by law, to protect the security or rights of users and ONSoftware, or as part of a legitimate business reorganisation subject to appropriate safeguards.',
         ],
       },
@@ -255,6 +255,7 @@ export const LEGAL_PAGES: LegalPage[] = [
         heading: '1. Free and paid plans',
         paragraphs: [
           'SellerHQ Basic is a free plan. Growing, Pro and Business are paid plans. Current prices and plan limits are displayed before purchase. Paid plans may be offered monthly or annually, with any annual discount shown before checkout.',
+          'From time to time we may run promotional offers, such as the founding member offer (20% off monthly Growing, Pro or Business plans for the first 25 paying members). Any discount is shown at checkout before you pay. A discount described as lasting while you stay subscribed continues on each renewal of that subscription; it ends if the subscription is cancelled or ends, and is not restored on a new subscription. Promotional discounts cannot be exchanged for cash or combined unless we say so.',
         ],
       },
       {
@@ -353,7 +354,8 @@ export const LEGAL_PAGES: LegalPage[] = [
       {
         heading: '3. Analytics',
         paragraphs: [
-          'We may introduce privacy-conscious analytics to understand product performance. Where non-essential cookies or similar technologies require consent, we will provide the relevant choice before using them.',
+          'onsoftware.uk and SellerHQ use Vercel Web Analytics to count page views and understand which pages are useful. It does not use cookies or store anything on your device, and it does not identify you personally: visits are counted using information that is discarded within a day. We use the results only in aggregate, for example to see how many visitors view pricing or create an account.',
+          'If we later introduce analytics that rely on non-essential cookies or similar technologies, we will ask for your consent before using them.',
         ],
       },
       {

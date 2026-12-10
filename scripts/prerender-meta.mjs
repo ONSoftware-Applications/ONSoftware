@@ -58,6 +58,14 @@ const routes = [
     ...sellerHq,
   },
   {
+    path: '/tools/profit-calculator',
+    title: title('Reseller profit calculator'),
+    description: 'Free UK reseller profit calculator. See what you keep on Vinted, eBay, Depop and Etsy after marketplace fees, postage and what you paid, and the price you need for your target profit.',
+    imageAlt: 'Reseller profit calculator for Vinted, eBay, Depop and Etsy',
+    image: SELLERHQ_IMAGE,
+    card: 'summary_large_image',
+  },
+  {
     path: '/about',
     title: title('About'),
     description: 'About ONSoftware — a UK software studio building focused digital tools around real operational problems.',

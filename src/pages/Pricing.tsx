@@ -3,6 +3,7 @@ import PageMeta, { pageTitle } from '../components/PageMeta'
 import Cta from '../components/Cta'
 import Faq from '../components/Faq'
 import PricingTable from '../components/PricingTable'
+import FoundingBanner from '../components/FoundingBanner'
 import { APP_URL, BRAND_ASSETS } from '../lib/site'
 
 const BILLING_FAQS = [
@@ -20,7 +21,11 @@ const BILLING_FAQS = [
   },
   {
     question: 'Is there an annual discount?',
-    answer: 'Yes. Annual billing currently applies a 5% saving compared with paying the same plan month by month. The table shows both the annual total and its monthly equivalent.',
+    answer: 'Yes. Annual billing gives you one month free: you pay for 11 months and get 12. The table shows both the annual total and its monthly equivalent.',
+  },
+  {
+    question: 'What is the founding member offer?',
+    answer: 'The first 25 people to upgrade to a monthly Growing, Pro or Business plan get 20% off for as long as their subscription stays active. It is applied automatically at checkout inside SellerHQ while spots remain. If you cancel and later resubscribe, the founding discount does not carry over. It does not combine with annual billing, which already includes one month free.',
   },
   {
     question: 'Can I cancel?',
@@ -59,6 +64,7 @@ export default function Pricing() {
 
       <section className="ons-section ons-section--soft">
         <div className="ons-container">
+          <FoundingBanner />
           <div className="ons-support-notice" style={{ marginBottom: 34 }}>
             <strong>All new accounts begin on Basic.</strong>
             <p>Paid plans are upgrades from the Billing area inside SellerHQ. Registration never places you directly onto Growing, Pro or Business.</p>

@@ -1,7 +1,9 @@
 import { APP_URL } from '../lib/site'
+import { useFoundingOffer } from '../lib/foundingOffer'
 import {
-  ANNUAL_DISCOUNT,
+  ANNUAL_SAVING_LABEL,
   PLANS,
+  foundingMonthlyPrice,
   annualMonthlyEquivalent,
   annualTotal,
   formatGbp,
@@ -62,6 +64,9 @@ const COMPARISON_ROWS = [
 ]
 
 export default function PricingTable() {
+  const founding = useFoundingOffer()
+  const foundingOpen = Boolean(founding?.active && founding.remaining > 0)
+
   return (
     <>
       <div className="ons-plans">
@@ -88,7 +93,7 @@ export default function PricingTable() {
 
               {plan.monthlyPrice !== 0 ? (
                 <p className="ons-plan__annual">
-                  Annual: {formatGbp(annual)}/year · {formatGbp(equivalent)}/month equivalent · {Math.round(ANNUAL_DISCOUNT * 100)}% saving
+                  Annual: {formatGbp(annual)}/year · {formatGbp(equivalent)}/month equivalent · {ANNUAL_SAVING_LABEL}
                 </p>
               ) : (
                 <p className="ons-plan__annual ons-plan__annual--zero">No payment card required to start</p>
@@ -106,6 +111,11 @@ export default function PricingTable() {
               >
                 Start free on Basic
               </a>
+              {plan.monthlyPrice !== 0 && foundingOpen ? (
+                <p className="ons-plan__founding">
+                  Founding member price: <strong>{formatGbp(foundingMonthlyPrice(plan.monthlyPrice))}/month</strong> while subscribed
+                </p>
+              ) : null}
               {plan.monthlyPrice !== 0 ? (
                 <p className="ons-plan__annual">Upgrade to {plan.name} from Billing inside SellerHQ when you are ready.</p>
               ) : null}
