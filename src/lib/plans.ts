@@ -7,7 +7,13 @@ export type Plan = {
   available: string[]
 }
 
-export const ANNUAL_DISCOUNT = 0.05
+// Annual billing charges 11 months for 12: one month free.
+export const ANNUAL_MONTHS_CHARGED = 11
+export const ANNUAL_SAVING_LABEL = '1 month free'
+
+// Founding member offer: 20% off monthly plans for the first 25 paying members,
+// applied automatically at checkout inside SellerHQ while spots remain.
+export const FOUNDING_OFFER = { percentOff: 20, totalSpots: 25 } as const
 
 /** SellerHQ launch pricing, mirrored from SellerHQ/src/lib/plans.ts. */
 export const PLANS: Plan[] = [
@@ -90,12 +96,20 @@ export const PLANS: Plan[] = [
   },
 ]
 
+function roundPence(value: number): number {
+  return Math.round(value * 100) / 100
+}
+
 export function annualTotal(monthlyPrice: number): number {
-  return monthlyPrice * 12 * (1 - ANNUAL_DISCOUNT)
+  return roundPence(monthlyPrice * ANNUAL_MONTHS_CHARGED)
 }
 
 export function annualMonthlyEquivalent(monthlyPrice: number): number {
-  return monthlyPrice * (1 - ANNUAL_DISCOUNT)
+  return annualTotal(monthlyPrice) / 12
+}
+
+export function foundingMonthlyPrice(monthlyPrice: number): number {
+  return roundPence(monthlyPrice * (1 - FOUNDING_OFFER.percentOff / 100))
 }
 
 export function formatGbp(value: number): string {

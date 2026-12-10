@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import PageMeta, { pageTitle } from '../components/PageMeta'
 import Cta from '../components/Cta'
-import { APP_URL, BRAND_ASSETS, SITE_DESCRIPTION, SITE_TAGLINE } from '../lib/site'
+import FoundingBanner from '../components/FoundingBanner'
+import { APP_URL, BRAND_ASSETS, SITE_DESCRIPTION } from '../lib/site'
 import { PLANS, formatGbp } from '../lib/plans'
 import { UPDATES } from '../lib/updates'
 
@@ -37,25 +38,25 @@ export default function Home() {
       <section className="ons-hero ons-launch-hero">
         <div className="ons-container ons-hero__inner ons-launch-hero__inner">
           <div>
-            <p className="ons-eyebrow">ONSoftware · UK software studio</p>
+            <p className="ons-eyebrow">ONSoftware · Home of SellerHQ</p>
             <h1 className="ons-hero__title ons-h1">
-              Focused software for the operational work that <span className="ons-gradient-text">eats your time.</span>
+              Know what your reselling <span className="ons-gradient-text">actually makes.</span>
             </h1>
             <p className="ons-hero__lead">
-              {SITE_TAGLINE} ONSoftware builds practical digital tools around real business workflows. SellerHQ is our first product: a back office for resellers who need their stock, sales, expenses and reporting in one system.
+              Vinted, eBay, Depop and Etsy now report sellers’ sales to HMRC. SellerHQ keeps every item’s cost, sale, fees and expenses in one place, so your real profit is always one click away, not a guess at the end of the year.
             </p>
             <div className="ons-hero__cta">
-              <Link className="ons-btn ons-btn--primary ons-btn--lg" to="/products/sellerhq">
-                Explore SellerHQ
-              </Link>
-              <a className="ons-btn ons-btn--secondary ons-btn--lg" href={`${APP_URL}/register`}>
+              <a className="ons-btn ons-btn--primary ons-btn--lg" href={`${APP_URL}/register`}>
                 Start free on Basic
               </a>
+              <Link className="ons-btn ons-btn--secondary ons-btn--lg" to="/tools/profit-calculator">
+                Try the free profit calculator
+              </Link>
             </div>
             <div className="ons-hero__proof">
               <span><span className="ons-signal">SellerHQ available now</span></span>
               <span>No card required</span>
-              <span>Built in the UK</span>
+              <span>Built in the UK for UK sellers</span>
             </div>
           </div>
 
@@ -72,9 +73,9 @@ export default function Home() {
           </div>
           <div className="ons-showcase__copy">
             <p className="ons-eyebrow">SellerHQ</p>
-            <h2 className="ons-h2">The business side of reselling, in one place.</h2>
+            <h2 className="ons-h2">Your stock, sales and profit in one place, whatever you sell on.</h2>
             <p className="ons-lead">
-              Marketplaces help you sell. SellerHQ handles the operational record around the sale: inventory, listings, shipping, expenses, profit, reporting, forecasts and UK tax estimates.
+              Marketplaces show you what sold. They don’t tell you what you made after what you paid, the fees, postage and packaging. SellerHQ does, and turns it into reports and a UK tax estimate as you go.
             </p>
             <ul className="ons-check-list">
               <li>Track products from purchase through listing, shipping, sale, refund and archive.</li>
@@ -116,6 +117,7 @@ export default function Home() {
 
       <section className="ons-section ons-section--soft">
         <div className="ons-container">
+          <FoundingBanner compact />
           <div className="ons-section-head ons-center">
             <p className="ons-eyebrow">Pricing</p>
             <h2 className="ons-h2">Every account starts on Basic.</h2>
@@ -159,7 +161,7 @@ export default function Home() {
       <section className="ons-section">
         <div className="ons-container">
           <Cta
-            title="Ready to organise the business behind the listings?"
+            title="Ready to see your real profit?"
             text="SellerHQ Basic is free, supports up to 50 products and does not require a payment card to start."
           >
             <a className="ons-btn ons-btn--light ons-btn--lg" href={`${APP_URL}/register`}>Start free on Basic →</a>
