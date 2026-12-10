@@ -1,5 +1,5 @@
 import PageMeta, { pageTitle } from '../components/PageMeta'
-import { CONTACT_EMAILS } from '../lib/site'
+import { BUSINESS_ADDRESS, CONTACT_EMAILS, TRADING_STATEMENT } from '../lib/site'
 
 const ROUTES = [
   {
@@ -69,6 +69,13 @@ export default function Contact() {
         <div className="ons-container ons-support-notice">
           <strong>For SellerHQ support:</strong>
           <p>Use <a href={`mailto:${CONTACT_EMAILS.products}`}>{CONTACT_EMAILS.products}</a> and send the message from the email address associated with the account where possible. Do not send passwords, full payment-card details or unnecessary sensitive information.</p>
+        </div>
+      </section>
+
+      <section className="ons-section">
+        <div className="ons-container ons-support-notice">
+          <strong>Business details:</strong>
+          <p>{TRADING_STATEMENT} Postal address: {BUSINESS_ADDRESS}.</p>
         </div>
       </section>
     </>
