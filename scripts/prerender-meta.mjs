@@ -58,6 +58,12 @@ const routes = [
     ...sellerHq,
   },
   {
+    path: '/services',
+    title: title('Websites and branding for small businesses'),
+    description: 'Websites, online shops and brand identity for small UK businesses, from £450. Fixed quotes, your domain in your name, and optional monthly website care from £25.',
+    imageAlt: 'ONSoftware website and branding services',
+  },
+  {
     path: '/tools/profit-calculator',
     title: title('Reseller profit calculator'),
     description: 'Free UK reseller profit calculator. See what you keep on Vinted, eBay, Depop and Etsy after marketplace fees, postage and what you paid, and the price you need for your target profit.',

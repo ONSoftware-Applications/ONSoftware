@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { to: '/products/sellerhq', label: 'SellerHQ' },
   { to: '/products/sellerhq/pricing', label: 'Pricing' },
   { to: '/tools/profit-calculator', label: 'Profit calculator' },
+  { to: '/services', label: 'Services' },
   { to: '/updates', label: 'Updates' },
   { to: '/about', label: 'About' },
   { to: '/support', label: 'Support' },

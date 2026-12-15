@@ -8,6 +8,7 @@ const Products = lazy(() => import('./pages/Products'))
 const SellerHQ = lazy(() => import('./pages/SellerHQ'))
 const Pricing = lazy(() => import('./pages/Pricing'))
 const ProfitCalculator = lazy(() => import('./pages/ProfitCalculator'))
+const Services = lazy(() => import('./pages/Services'))
 const About = lazy(() => import('./pages/About'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Support = lazy(() => import('./pages/Support'))
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="/products" element={<LazyPage><Products /></LazyPage>} />
           <Route path="/products/sellerhq" element={<LazyPage><SellerHQ /></LazyPage>} />
           <Route path="/products/sellerhq/pricing" element={<LazyPage><Pricing /></LazyPage>} />
+          <Route path="/services" element={<LazyPage><Services /></LazyPage>} />
           <Route path="/tools/profit-calculator" element={<LazyPage><ProfitCalculator /></LazyPage>} />
           <Route path="/about" element={<LazyPage><About /></LazyPage>} />
           <Route path="/updates" element={<LazyPage><Updates /></LazyPage>} />
