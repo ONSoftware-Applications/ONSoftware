@@ -326,6 +326,7 @@ export default function Services() {
           <div className="ons-hero__cta">
             <a className="ons-btn ons-btn--primary ons-btn--lg" href="#enquire">Get a free quote</a>
             <a className="ons-btn ons-btn--secondary ons-btn--lg" href="#packages">See packages</a>
+            <a className="ons-btn ons-btn--secondary ons-btn--lg" href="#work">See our work</a>
           </div>
         </div>
       </section>
@@ -373,7 +374,44 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="ons-section">
+      <section className="ons-section" id="work">
+        <div className="ons-container ons-case">
+          <div className="ons-case__copy">
+            <p className="ons-eyebrow">Recent work</p>
+            <h2 className="ons-h2">Vicarious Clothing</h2>
+            <p className="ons-lead">
+              A custom online shop for an independent UK retailer of curated, pre-owned menswear and streetwear, connected to the stock system behind it.
+            </p>
+            <ul className="ons-check-list">
+              <li>Custom shop design and build, with New in, Sale, Brands, categories and Mystery Bags</li>
+              <li>One-of-one product pages showing size, condition grade and price</li>
+              <li>A “Sell to us” page for people offering their own clothes</li>
+              <li>An admin area for listing stock, including drag-and-drop photo ordering</li>
+              <li>Online orders flow straight into <Link to="/products/sellerhq">SellerHQ</Link>, so stock and sales stay in step</li>
+              <li>Ongoing website management and social media</li>
+            </ul>
+            <div className="ons-hero__cta">
+              <a className="ons-btn ons-btn--secondary" href="https://www.vicariousclothing.co.uk" target="_blank" rel="noreferrer">
+                Visit vicariousclothing.co.uk ↗
+              </a>
+              <a className="ons-btn ons-btn--primary" href="#enquire">Start your project</a>
+            </div>
+          </div>
+          <a className="ons-case__shot" href="https://www.vicariousclothing.co.uk" target="_blank" rel="noreferrer" aria-label="Vicarious Clothing website">
+            <img
+              src="https://vicariousclothing.co.uk/opengraph-image"
+              alt="Vicarious Clothing: curated clothing, ready to go again"
+              width={1200}
+              height={630}
+              loading="lazy"
+              onError={(event) => { (event.currentTarget.parentElement as HTMLElement).style.display = 'none' }}
+            />
+            <span className="ons-case__tag">Custom online shop · Website care · Social media</span>
+          </a>
+        </div>
+      </section>
+
+      <section className="ons-section ons-section--soft">
         <div className="ons-container">
           <div className="ons-section-head ons-center">
             <p className="ons-eyebrow">Website care</p>
@@ -399,7 +437,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="ons-section ons-section--soft">
+      <section className="ons-section">
         <div className="ons-container">
           <div className="ons-section-head ons-center">
             <p className="ons-eyebrow">How it works</p>
@@ -416,7 +454,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="ons-section">
+      <section className="ons-section ons-section--soft">
         <div className="ons-container ons-split-panel">
           <div>
             <p className="ons-eyebrow">Working with us</p>
@@ -433,7 +471,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="ons-section ons-section--soft" id="enquire">
+      <section className="ons-section" id="enquire">
         <div className="ons-container ons-enquiry-wrap">
           <div className="ons-section-head">
             <p className="ons-eyebrow">Get a free quote</p>
@@ -444,7 +482,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="ons-section">
+      <section className="ons-section ons-section--soft">
         <div className="ons-container">
           <div className="ons-section-head ons-center">
             <p className="ons-eyebrow">Questions</p>

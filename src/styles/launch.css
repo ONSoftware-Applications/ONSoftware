@@ -450,3 +450,15 @@ textarea.ons-input { min-height: 130px; resize: vertical; }
   .ons-plans--care, .ons-service-steps, .ons-enquiry__grid { grid-template-columns: 1fr; }
   .ons-enquiry { padding: 18px; }
 }
+
+/* Services: case study */
+.ons-case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; }
+.ons-case__copy .ons-check-list { margin: 18px 0 22px; }
+.ons-case__shot { position: relative; display: block; overflow: hidden; border: 1px solid var(--ons-line); border-radius: var(--ons-radius-lg); background: var(--ons-surface-3); box-shadow: var(--ons-shadow-md); transition: var(--ons-transition); }
+.ons-case__shot:hover { transform: translateY(-2px); }
+.ons-case__shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+.ons-case__tag { position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(15, 23, 42, .78); color: #fff; font-size: .74rem; font-weight: 700; }
+@media (max-width: 860px) {
+  .ons-case { grid-template-columns: 1fr; gap: 24px; }
+  .ons-case__shot { order: -1; }
+}
