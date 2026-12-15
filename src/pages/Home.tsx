@@ -50,7 +50,7 @@ export default function Home() {
         <PixelField />
         <div className="ons-container ons-home-hero__inner">
           <div className="ons-home-hero__copy">
-            <p className="ons-kicker ons-fade" style={stagger(0)}>Websites + software · Middlewich, Cheshire</p>
+            <p className="ons-label ons-fade" style={stagger(0)}>Websites + software · Middlewich, Cheshire</p>
             <h1 className="ons-display">
               <Rise parts={['Switched', <span className="ons-lime" key="on">ON</span>, 'for', 'small', 'business.']} />
             </h1>
@@ -81,12 +81,12 @@ export default function Home() {
       <section className="ons-section">
         <div className="ons-container">
           <div className="ons-home-head" data-reveal>
-            <p className="ons-kicker ons-kicker--muted">Two ways we help</p>
+            <p className="ons-label ons-label--muted">Two ways we help</p>
             <h2 className="ons-h2">Pick a door.</h2>
           </div>
           <div className="ons-doors">
             <Link className="ons-door ons-door--studio" to="/services" data-reveal style={stagger(0)}>
-              <span className="ons-kicker">Studio</span>
+              <span className="ons-label">Studio</span>
               <span className="ons-door__title">We build your website.</span>
               <span className="ons-door__text">
                 Starter websites from £450, Shopify shops from £750, brand identity from £200, and website care from £25 a month.
@@ -94,7 +94,7 @@ export default function Home() {
               <span className="ons-door__go">See Studio <span aria-hidden="true">→</span></span>
             </Link>
             <Link className="ons-door ons-door--products" to="/products/sellerhq" data-reveal style={stagger(1)}>
-              <span className="ons-kicker">Products</span>
+              <span className="ons-label">Products</span>
               <span className="ons-door__title">We build the tools you run on.</span>
               <span className="ons-door__text">
                 SellerHQ tracks your stock, sales and real profit across every marketplace you sell on. Free to start.
@@ -109,7 +109,7 @@ export default function Home() {
         <div className="ons-container">
           <div className="ons-home-head ons-home-head--split" data-reveal>
             <div>
-              <p className="ons-kicker">Recent work</p>
+              <p className="ons-label">Recent work</p>
               <h2 className="ons-h2">Real sites, live now.</h2>
             </div>
             <Link className="ons-link-lime" to="/services#work">More about our work <span aria-hidden="true">→</span></Link>
@@ -163,7 +163,7 @@ export default function Home() {
       <section className="ons-section ons-section--soft">
         <div className="ons-container ons-spotlight">
           <div className="ons-spotlight__copy" data-reveal>
-            <p className="ons-kicker ons-kicker--blue">SellerHQ · by ONSoftware</p>
+            <p className="ons-label ons-label--blue">SellerHQ · by ONSoftware</p>
             <h2 className="ons-h2">Know what your reselling actually makes.</h2>
             <p className="ons-lead">
               Vinted, eBay, Depop and Etsy now report sellers’ sales to HMRC. SellerHQ keeps every item’s cost, sale, fees and expenses together, so your real profit is always one click away.
@@ -177,7 +177,7 @@ export default function Home() {
             </div>
           </div>
           <div className="ons-spotlight__card" data-reveal style={stagger(1)}>
-            <span className="ons-kicker ons-kicker--muted">Plans</span>
+            <span className="ons-label ons-label--muted">Plans</span>
             <strong className="ons-spotlight__price">Free <span>to start</span></strong>
             <p>Basic is free for up to 50 products, with no card needed. Paid plans from {formatGbp(cheapest)} a month when you need more.</p>
             <Link className="ons-link-blue" to="/products/sellerhq/pricing">Compare plans <span aria-hidden="true">→</span></Link>

@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import { useCountUp } from '../lib/motion'
 
 type CountUpProps = {
@@ -29,12 +29,15 @@ export function Rise({ parts, delayStart = 0 }: RiseProps) {
   return (
     <>
       {parts.map((part, index) => (
-        <span className="ons-rise" key={index}>
-          <span className="ons-rise__inner" style={{ '--i': index + delayStart } as CSSProperties}>
-            {part}
+        <Fragment key={index}>
+          <span className="ons-rise">
+            <span className="ons-rise__inner" style={{ '--i': index + delayStart } as CSSProperties}>
+              {part}
+            </span>
           </span>
+          {/* The space sits outside the clipped word box, or it collapses and words run together. */}
           {index < parts.length - 1 ? ' ' : null}
-        </span>
+        </Fragment>
       ))}
     </>
   )
