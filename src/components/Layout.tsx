@@ -1,25 +1,22 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import BrandMark from './BrandMark'
 import {
   APP_URL,
-  BRAND_ASSETS,
+  BRAND_LINE,
   BUSINESS_ADDRESS,
   COMPANY_YEAR,
   CONTACT_EMAILS,
   SITE_NAME,
-  SITE_TAGLINE,
   TRADING_STATEMENT,
 } from '../lib/site'
+import { useScrollProgress, useScrollReveal } from '../lib/motion'
 
 const NAV_LINKS = [
-  { to: '/products/sellerhq', label: 'SellerHQ' },
-  { to: '/products/sellerhq/pricing', label: 'Pricing' },
-  { to: '/tools/profit-calculator', label: 'Profit calculator' },
-  { to: '/services', label: 'Services' },
-  { to: '/updates', label: 'Updates' },
+  { to: '/services', label: 'Studio' },
+  { to: '/products', label: 'Products' },
+  { to: '/services#work', label: 'Work' },
   { to: '/about', label: 'About' },
-  { to: '/support', label: 'Support' },
 ]
 
 function ThemeToggle() {
@@ -34,7 +31,7 @@ function ThemeToggle() {
     localStorage.setItem('ons-theme', theme)
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#07111f' : '#f7f9fc')
+      ?.setAttribute('content', '#070e1a')
   }, [theme])
 
   return (
@@ -59,13 +56,27 @@ function ThemeToggle() {
   )
 }
 
+function NavItem({ to, label, onClick }: { to: string; label: string; onClick?: () => void }) {
+  const { pathname, hash } = useLocation()
+  const [path, anchor] = to.split('#')
+  // "Studio" and "Work" share /services: only the one matching the anchor is active.
+  const active = anchor ? pathname === path && hash === `#${anchor}` : pathname === path && !(path === '/services' && hash === '#work')
+  return (
+    <Link to={to} onClick={onClick} className={active ? 'ons-nav__link ons-nav__link--active' : 'ons-nav__link'} aria-current={active ? 'page' : undefined}>
+      {label}
+    </Link>
+  )
+}
+
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const progress = useScrollProgress()
+  const close = () => setMenuOpen(false)
 
   return (
     <header className="ons-nav">
       <div className="ons-container ons-nav__inner">
-        <Link to="/" onClick={() => setMenuOpen(false)} aria-label="ONSoftware home">
+        <Link to="/" onClick={close} aria-label="ONSoftware home" className="ons-nav__home">
           <BrandMark />
         </Link>
 
@@ -73,15 +84,7 @@ function Navbar() {
           <ul className="ons-nav__links">
             {NAV_LINKS.map((link) => (
               <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  end
-                  className={({ isActive }) =>
-                    isActive ? 'ons-nav__link ons-nav__link--active' : 'ons-nav__link'
-                  }
-                >
-                  {link.label}
-                </NavLink>
+                <NavItem to={link.to} label={link.label} />
               </li>
             ))}
           </ul>
@@ -89,18 +92,15 @@ function Navbar() {
 
         <div className="ons-nav__actions">
           <ThemeToggle />
-          <a className="ons-btn ons-btn--ghost ons-btn--sm" href={`${APP_URL}/register`}>
-            Start free
-          </a>
-          <a className="ons-btn ons-btn--primary ons-btn--sm" href={`${APP_URL}/login`}>
-            Open app
-          </a>
+          <a className="ons-nav__login" href={`${APP_URL}/login`}>SellerHQ login</a>
+          <Link className="ons-btn ons-btn--lime ons-btn--sm" to="/services#enquire">Start a project</Link>
           <button
             type="button"
             className="ons-nav__toggle ons-nav__menu-button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
-            aria-label="Toggle navigation menu"
+            aria-controls="ons-mobile-menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
@@ -110,31 +110,18 @@ function Navbar() {
       </div>
 
       {menuOpen ? (
-        <div className="ons-nav__panel">
-          {NAV_LINKS.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end
-              className="ons-nav__link"
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </NavLink>
+        <div className="ons-nav__panel" id="ons-mobile-menu">
+          {[...NAV_LINKS, { to: '/contact', label: 'Contact' }].map((link) => (
+            <NavItem key={link.to} to={link.to} label={link.label} onClick={close} />
           ))}
-          <NavLink to="/contact" end className="ons-nav__link" onClick={() => setMenuOpen(false)}>
-            Contact
-          </NavLink>
           <div className="ons-nav__panel-actions">
-            <a className="ons-btn ons-btn--secondary" href={`${APP_URL}/register`}>
-              Start free on Basic
-            </a>
-            <a className="ons-btn ons-btn--primary" href={`${APP_URL}/login`}>
-              Open SellerHQ
-            </a>
+            <Link className="ons-btn ons-btn--lime" to="/services#enquire" onClick={close}>Start a project</Link>
+            <a className="ons-btn ons-btn--outline-light" href={`${APP_URL}/login`}>SellerHQ login</a>
           </div>
         </div>
       ) : null}
+
+      <div className="ons-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
     </header>
   )
 }
@@ -146,11 +133,22 @@ function Footer() {
         <div className="ons-footer__main">
           <div className="ons-footer__identity">
             <Link to="/" aria-label="ONSoftware home">
-              <img className="ons-footer__logo" src={BRAND_ASSETS.logo} alt="ONSoftware — Tools. Automate. Succeed." />
+              <BrandMark />
             </Link>
+            <p className="ons-footer__line">{BRAND_LINE}</p>
             <p className="ons-footer__tagline">
-              {SITE_TAGLINE} Focused digital tools that reduce repetitive admin and give independent operators more control.
+              Websites, online shops and software for small businesses. Built in Middlewich, Cheshire.
             </p>
+          </div>
+
+          <div>
+            <p className="ons-footer__col-title">Studio</p>
+            <ul className="ons-footer__links">
+              <li><Link to="/services">Websites and shops</Link></li>
+              <li><Link to="/services#work">Our work</Link></li>
+              <li><Link to="/services#examples">Example sites</Link></li>
+              <li><Link to="/services#enquire">Start a project</Link></li>
+            </ul>
           </div>
 
           <div>
@@ -158,7 +156,7 @@ function Footer() {
             <ul className="ons-footer__links">
               <li><Link to="/products/sellerhq">SellerHQ</Link></li>
               <li><Link to="/products/sellerhq/pricing">SellerHQ pricing</Link></li>
-              <li><Link to="/products">ONSoftware products</Link></li>
+              <li><Link to="/tools/profit-calculator">Profit calculator</Link></li>
               <li><Link to="/updates">Release updates</Link></li>
             </ul>
           </div>
@@ -166,19 +164,12 @@ function Footer() {
           <div>
             <p className="ons-footer__col-title">Company</p>
             <ul className="ons-footer__links">
-              <li><Link to="/about">About ONSoftware</Link></li>
-              <li><Link to="/security">Security</Link></li>
+              <li><Link to="/about">About</Link></li>
               <li><Link to="/contact">Contact</Link></li>
-              <li><Link to="/account">Product accounts</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="ons-footer__col-title">Support</p>
-            <ul className="ons-footer__links">
               <li><Link to="/support">Help centre</Link></li>
-              <li><a href={`mailto:${CONTACT_EMAILS.products}`}>SellerHQ support</a></li>
-              <li><a href={`mailto:${CONTACT_EMAILS.feedback}`}>Product feedback</a></li>
+              <li><Link to="/security">Security</Link></li>
+              <li><Link to="/account">Product accounts</Link></li>
+              <li><a href={`mailto:${CONTACT_EMAILS.feedback}`}>Feedback</a></li>
             </ul>
           </div>
 
@@ -198,7 +189,7 @@ function Footer() {
             © {COMPANY_YEAR} {SITE_NAME}. All rights reserved. {TRADING_STATEMENT}
             {BUSINESS_ADDRESS ? ` ${BUSINESS_ADDRESS}.` : ''}
           </span>
-          <span className="ons-footer__badge"><span className="ons-signal">SellerHQ available</span> · Built in the UK</span>
+          <span className="ons-footer__badge">Built in the UK</span>
         </div>
       </div>
     </footer>
@@ -206,10 +197,18 @@ function Footer() {
 }
 
 export default function Layout() {
+  const { pathname } = useLocation()
+  useScrollReveal()
+
   return (
     <>
+      <a className="ons-skip" href="#main">Skip to content</a>
       <Navbar />
-      <main><Outlet /></main>
+      <main id="main" tabIndex={-1}>
+        <div className="ons-page-in" key={pathname}>
+          <Outlet />
+        </div>
+      </main>
       <Footer />
     </>
   )

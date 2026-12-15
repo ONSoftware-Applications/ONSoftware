@@ -1,7 +1,9 @@
 export const SITE_NAME = 'ONSoftware'
 export const SITE_TAGLINE = 'Tools. Automate. Succeed.'
+/** The brand line from the 2026 refresh. SITE_TAGLINE stays on the older logo artwork until it is replaced. */
+export const BRAND_LINE = 'Built ON purpose.'
 export const SITE_DESCRIPTION =
-  'ONSoftware builds focused digital tools that remove repetitive admin, organise real workflows and give independent businesses more control. Home of SellerHQ.'
+  'ONSoftware builds websites, online shops and software for small UK businesses, from Middlewich, Cheshire. Fixed-price websites from £450, and home of SellerHQ.'
 
 export const SITE_URL = 'https://www.onsoftware.uk'
 export const APP_URL = 'https://sellerhq.onsoftware.uk'
@@ -20,7 +22,8 @@ export const CONTACT_EMAILS = {
 
 export const BRAND_ASSETS = {
   logo: '/brand/onsoftware-logo.webp',
-  mark: '/brand/onsoftware-mark.webp',
+  mark: '/brand/onsoftware-mark.svg',
+  icon: '/brand/onsoftware-icon.svg',
   sellerHqLogo: '/brand/sellerhq-logo.webp',
   sellerHqMark: '/brand/sellerhq-mark.webp',
   sellerHqOg: '/brand/sellerhq-og.png',
