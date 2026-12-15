@@ -418,3 +418,35 @@
   .ons-calc__fields { grid-template-columns: 1fr; }
   .ons-calc__form, .ons-calc__results { padding: 18px; }
 }
+
+/* Services page */
+.ons-plans--care { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin: 0 auto 16px; }
+.ons-services-addons { max-width: 760px; margin: 36px auto 0; }
+.ons-services-addons h3 { margin: 0 0 10px; }
+.ons-services-table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.ons-services-table th, .ons-services-table td { padding: 11px 4px; border-bottom: 1px solid var(--ons-line); }
+.ons-services-table th { font-weight: 600; text-align: left; color: var(--ons-ink); }
+.ons-services-table td { text-align: right; white-space: nowrap; color: var(--ons-ink-soft); font-variant-numeric: tabular-nums; }
+.ons-service-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.ons-service-steps li { position: relative; padding-top: 52px; counter-increment: step; }
+.ons-service-steps li::before { content: counter(step); position: absolute; top: 22px; left: 28px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ons-brand-soft); color: var(--ons-brand); font-size: .8rem; font-weight: 800; }
+.ons-enquiry-wrap { max-width: 820px; }
+.ons-enquiry { display: grid; gap: 16px; padding: 26px; border: 1px solid var(--ons-line); border-radius: var(--ons-radius-lg); background: var(--ons-surface); box-shadow: var(--ons-shadow-sm); }
+.ons-enquiry__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ons-input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--ons-line-strong); border-radius: var(--ons-radius-sm); background: var(--ons-surface); color: var(--ons-ink); font: inherit; font-size: 1rem; }
+textarea.ons-input { min-height: 130px; resize: vertical; }
+.ons-input:focus { outline: none; border-color: var(--ons-brand); box-shadow: 0 0 0 3px var(--ons-brand-soft); }
+.ons-enquiry__optional { color: var(--ons-ink-faint); font-weight: 500; }
+.ons-enquiry__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.ons-enquiry__error { margin: 0; padding: 11px 13px; border-radius: var(--ons-radius-sm); background: color-mix(in srgb, var(--ons-danger) 10%, var(--ons-surface)); color: var(--ons-ink); font-size: .9rem; }
+.ons-enquiry__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.ons-enquiry__actions .ons-calc__note { margin: 0; }
+.ons-enquiry__done { padding: 26px; border: 1px solid color-mix(in srgb, var(--ons-green) 40%, var(--ons-line)); border-radius: var(--ons-radius-lg); background: color-mix(in srgb, var(--ons-green) 7%, var(--ons-surface)); }
+.ons-enquiry__done p { margin: 6px 0 0; color: var(--ons-ink-soft); }
+@media (max-width: 860px) {
+  .ons-service-steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .ons-plans--care, .ons-service-steps, .ons-enquiry__grid { grid-template-columns: 1fr; }
+  .ons-enquiry { padding: 18px; }
+}

@@ -46,6 +46,7 @@ export const LEGAL_PAGES: LegalPage[] = [
           'Business and product data you choose to enter into a product, including inventory, listings, sales, expenses, receipts, business settings and team information.',
           'Subscription and billing records, such as your plan, billing cycle, transaction references and subscription status. Full card details are handled by the payment provider rather than stored by ONSoftware.',
           'Support and correspondence data, including messages, attachments and information you provide when asking for help or giving feedback.',
+          'Enquiry details you send through our services enquiry form, such as your name, email address, business name, the service you are interested in, budget, timeline and project description. These are emailed to our business inbox through our email provider, Resend, and used only to reply and prepare a quote.',
           'Technical and security data, such as browser or device information, IP-derived security information, error reports and authentication events where collected by our infrastructure.',
           'Preference data stored locally on your device, including interface or theme preferences.',
         ],
