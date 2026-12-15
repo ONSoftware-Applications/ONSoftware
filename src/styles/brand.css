@@ -384,3 +384,8 @@ section[id] { scroll-margin-top: 88px; }
 .ons-footer { margin-top: 0; }
 /* Left-aligned section headings start at the left edge, not in an off-centre box. */
 .ons-section-head:not(.ons-center) { margin-left: 0; }
+
+/* Tighter rhythm between sections (was up to 120px top and bottom, about 230px between blocks). */
+:root { --ons-section: clamp(52px, 6vw, 84px); }
+.ons-home-hero { padding: clamp(56px, 7vw, 96px) 0 clamp(64px, 8vw, 104px); }
+.ons-page-hero { padding: clamp(60px, 7vw, 92px) 0 clamp(48px, 6vw, 72px); }
