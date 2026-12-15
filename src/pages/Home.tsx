@@ -1,172 +1,205 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import PageMeta, { pageTitle } from '../components/PageMeta'
-import Cta from '../components/Cta'
 import FoundingBanner from '../components/FoundingBanner'
-import { APP_URL, BRAND_ASSETS, SITE_DESCRIPTION } from '../lib/site'
+import { CountUp, PixelField, Rise, Ticker } from '../components/Motion'
+import { APP_URL, SITE_DESCRIPTION } from '../lib/site'
 import { PLANS, formatGbp } from '../lib/plans'
-import { UPDATES } from '../lib/updates'
 
-const BUSINESS_PROOF = [
+const WORK = [
   {
-    title: 'One product record',
-    text: 'Keep purchase cost, listing status, sale value, fees, shipping and the final outcome connected instead of rebuilding the story later.',
+    name: 'Vicarious Clothing',
+    type: 'Custom online shop, connected to SellerHQ',
+    url: 'https://vicariousclothing.co.uk',
+    image: 'https://vicariousclothing.co.uk/opengraph-image',
+    alt: 'Vicarious Clothing online shop',
   },
   {
-    title: 'Numbers from normal work',
-    text: 'Use the records you already create to understand profit, stock health, expenses, forecasts and tax estimates without maintaining parallel spreadsheets.',
+    name: 'Halden Electrical',
+    type: 'Example Starter website for a trade',
+    url: 'https://electrician.example.onsoftware.uk',
+    image: '/images/examples/electrician.jpg',
+    alt: 'Halden Electrical example website homepage',
   },
   {
-    title: 'Room to grow',
-    text: 'Start on Basic for free, then upgrade inside SellerHQ only when more capacity or deeper operational tools become useful.',
+    name: 'Willow & Wag',
+    type: 'Example Starter website for a dog groomer',
+    url: 'https://groomer.example.onsoftware.uk',
+    image: '/images/examples/groomer.jpg',
+    alt: 'Willow & Wag example website homepage',
   },
 ]
 
-const SELLERHQ_PROOF = [
-  ['£0', 'Basic plan'],
-  ['50', 'products on Basic'],
-  ['4', 'plans as you grow'],
-  ['UK', 'tax-focused tools'],
+const SELLERHQ_POINTS = [
+  'Every item’s cost, sale, fees and postage in one record',
+  'Real profit, reports and a UK tax estimate as you go',
+  'Works with Vinted, eBay, Depop, Etsy and more',
 ]
+
+const stagger = (index: number) => ({ '--i': index } as CSSProperties)
 
 export default function Home() {
-  const latestUpdate = UPDATES[0]
+  const paidPlans = PLANS.filter((plan) => plan.monthlyPrice > 0)
+  const cheapest = paidPlans.length ? Math.min(...paidPlans.map((plan) => plan.monthlyPrice)) : 0
 
   return (
     <>
-      <PageMeta title={pageTitle('')} description={SITE_DESCRIPTION} />
+      <PageMeta title={pageTitle('Websites and software for small businesses')} description={SITE_DESCRIPTION} />
 
-      <section className="ons-hero ons-launch-hero">
-        <div className="ons-container ons-hero__inner ons-launch-hero__inner">
-          <div>
-            <p className="ons-eyebrow">ONSoftware · Home of SellerHQ</p>
-            <h1 className="ons-hero__title ons-h1">
-              Know what your reselling <span className="ons-gradient-text">actually makes.</span>
+      <section className="ons-stage ons-home-hero">
+        <PixelField />
+        <div className="ons-container ons-home-hero__inner">
+          <div className="ons-home-hero__copy">
+            <p className="ons-label ons-fade" style={stagger(0)}>Websites + software · Middlewich, Cheshire</p>
+            <h1 className="ons-display">
+              <Rise parts={['Switched', <span className="ons-lime" key="on">ON</span>, 'for', 'small', 'business.']} />
             </h1>
-            <p className="ons-hero__lead">
-              Vinted, eBay, Depop and Etsy now report sellers’ sales to HMRC. SellerHQ keeps every item’s cost, sale, fees and expenses in one place, so your real profit is always one click away, not a guess at the end of the year.
+            <p className="ons-home-hero__lead ons-fade" style={stagger(4)}>
+              We build websites that bring in work, and software that keeps it organised. Fixed prices, real people, no lock-in.
             </p>
-            <div className="ons-hero__cta">
-              <a className="ons-btn ons-btn--primary ons-btn--lg" href={`${APP_URL}/register`}>
-                Start free on Basic
-              </a>
-              <Link className="ons-btn ons-btn--secondary ons-btn--lg" to="/tools/profit-calculator">
-                Try the free profit calculator
-              </Link>
-            </div>
-            <div className="ons-hero__proof">
-              <span><span className="ons-signal">SellerHQ available now</span></span>
-              <span>No card required</span>
-              <span>Built in the UK for UK sellers</span>
+            <div className="ons-row ons-fade" style={stagger(5)}>
+              <Link className="ons-btn ons-btn--lime ons-btn--lg" to="/services">Get a website · from £450</Link>
+              <a className="ons-btn ons-btn--sweep ons-btn--lg" href={`${APP_URL}/register`}>Try SellerHQ free</a>
             </div>
           </div>
 
-          <div className="ons-brand-stage" aria-label="ONSoftware logo">
-            <img src={BRAND_ASSETS.logo} alt="ONSoftware — Tools. Automate. Succeed." />
+          <div className="ons-home-hero__visual">
+            <a className="ons-frame ons-frame--back ons-tilt" href="https://electrician.example.onsoftware.uk" target="_blank" rel="noreferrer">
+              <span className="ons-frame__bar" aria-hidden="true"><i /><i /><i /></span>
+              <img src="/images/examples/electrician.jpg" alt="Halden Electrical example website" width={1280} height={800} />
+            </a>
+            <a className="ons-frame ons-frame--front ons-tilt" href="https://groomer.example.onsoftware.uk" target="_blank" rel="noreferrer">
+              <span className="ons-frame__bar" aria-hidden="true"><i /><i /><i /></span>
+              <img src="/images/examples/groomer.jpg" alt="Willow & Wag example website" width={1280} height={800} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <Ticker items={['Websites', 'Online shops', 'Branding', 'Website care', 'SellerHQ', 'Profit calculator']} />
+
+      <section className="ons-section">
+        <div className="ons-container">
+          <div className="ons-home-head" data-reveal>
+            <p className="ons-label ons-label--muted">Two ways we help</p>
+            <h2 className="ons-h2">Pick a door.</h2>
+          </div>
+          <div className="ons-doors">
+            <Link className="ons-door ons-door--studio" to="/services" data-reveal style={stagger(0)}>
+              <span className="ons-label">Studio</span>
+              <span className="ons-door__title">We build your website.</span>
+              <span className="ons-door__text">
+                Starter websites from £450, Shopify shops from £750, brand identity from £200, and website care from £25 a month.
+              </span>
+              <span className="ons-door__go">See Studio <span aria-hidden="true">→</span></span>
+            </Link>
+            <Link className="ons-door ons-door--products" to="/products/sellerhq" data-reveal style={stagger(1)}>
+              <span className="ons-label">Products</span>
+              <span className="ons-door__title">We build the tools you run on.</span>
+              <span className="ons-door__text">
+                SellerHQ tracks your stock, sales and real profit across every marketplace you sell on. Free to start.
+              </span>
+              <span className="ons-door__go">Meet SellerHQ <span aria-hidden="true">→</span></span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="ons-stage ons-section" id="work">
+        <div className="ons-container">
+          <div className="ons-home-head ons-home-head--split" data-reveal>
+            <div>
+              <p className="ons-label">Recent work</p>
+              <h2 className="ons-h2">Real sites, live now.</h2>
+            </div>
+            <Link className="ons-link-lime" to="/services#work">More about our work <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className="ons-work-grid">
+            {WORK.map((item, index) => (
+              <a className="ons-work" key={item.name} href={item.url} target="_blank" rel="noreferrer" data-reveal style={stagger(index)}>
+                <span className="ons-work__shot ons-tilt">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    onError={(event) => { event.currentTarget.style.visibility = 'hidden' }}
+                  />
+                </span>
+                <span className="ons-work__name">{item.name}</span>
+                <span className="ons-work__type">{item.type}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="ons-section">
+        <div className="ons-container ons-stats">
+          <div className="ons-stat-x" data-reveal style={stagger(0)}>
+            <strong><CountUp to={450} prefix="£" /></strong>
+            <span className="ons-stat-x__label">Fixed-price websites</span>
+            <span className="ons-stat-x__text">You know the price before any work starts.</span>
+          </div>
+          <div className="ons-stat-x" data-reveal style={stagger(1)}>
+            <strong>2–3 wks</strong>
+            <span className="ons-stat-x__label">From go-ahead to launch</span>
+            <span className="ons-stat-x__text">Once we have your words and photos.</span>
+          </div>
+          <div className="ons-stat-x" data-reveal style={stagger(2)}>
+            <strong><CountUp to={100} suffix="%" /></strong>
+            <span className="ons-stat-x__label">Yours to keep</span>
+            <span className="ons-stat-x__text">Your domain and content, in your name.</span>
+          </div>
+          <div className="ons-stat-x" data-reveal style={stagger(3)}>
+            <strong>2 days</strong>
+            <span className="ons-stat-x__label">At most, to hear back</span>
+            <span className="ons-stat-x__text">From a real person, not a ticket queue.</span>
           </div>
         </div>
       </section>
 
       <section className="ons-section ons-section--soft">
-        <div className="ons-container ons-showcase ons-launch-showcase">
-          <div className="ons-product-brand-stage">
-            <img src={BRAND_ASSETS.sellerHqLogo} alt="SellerHQ — Inventory. Organize. Grow." />
-          </div>
-          <div className="ons-showcase__copy">
-            <p className="ons-eyebrow">SellerHQ</p>
-            <h2 className="ons-h2">Your stock, sales and profit in one place, whatever you sell on.</h2>
+        <div className="ons-container ons-spotlight">
+          <div className="ons-spotlight__copy" data-reveal>
+            <p className="ons-label ons-label--blue">SellerHQ · by ONSoftware</p>
+            <h2 className="ons-h2">Know what your reselling actually makes.</h2>
             <p className="ons-lead">
-              Marketplaces show you what sold. They don’t tell you what you made after what you paid, the fees, postage and packaging. SellerHQ does, and turns it into reports and a UK tax estimate as you go.
+              Vinted, eBay, Depop and Etsy now report sellers’ sales to HMRC. SellerHQ keeps every item’s cost, sale, fees and expenses together, so your real profit is always one click away.
             </p>
             <ul className="ons-check-list">
-              <li>Track products from purchase through listing, shipping, sale, refund and archive.</li>
-              <li>See purchase cost, fees, revenue and profit without rebuilding the maths every time.</li>
-              <li>Use labels, QR codes, mobile workflows and CSV import/export to reduce manual handling.</li>
+              {SELLERHQ_POINTS.map((point) => <li key={point}>{point}</li>)}
             </ul>
-            <div className="ons-hero__cta">
-              <Link className="ons-btn ons-btn--primary" to="/products/sellerhq">See how SellerHQ works</Link>
-              <Link className="ons-btn ons-btn--secondary" to="/products/sellerhq/pricing">Compare plans</Link>
+            <div className="ons-row">
+              <a className="ons-btn ons-btn--primary ons-btn--lg" href={`${APP_URL}/register`}>Start free on Basic</a>
+              <Link className="ons-btn ons-btn--secondary ons-btn--lg" to="/tools/profit-calculator">Try the profit calculator</Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="ons-section">
-        <div className="ons-container">
-          <div className="ons-section-head ons-center">
-            <p className="ons-eyebrow">Why it helps</p>
-            <h2 className="ons-h2">Keep the operational record together while the business gets busier.</h2>
-          </div>
-          <div className="ons-feature-grid">
-            {BUSINESS_PROOF.map((item) => (
-              <article className="ons-card" key={item.title}>
-                <h3 className="ons-card__title ons-h3">{item.title}</h3>
-                <p className="ons-card__text">{item.text}</p>
-              </article>
-            ))}
-          </div>
-          <div className="ons-stat-grid" style={{ marginTop: 24 }}>
-            {SELLERHQ_PROOF.map(([value, label]) => (
-              <div className="ons-stat" key={label}>
-                <strong>{value}</strong>
-                <span>{label}</span>
-              </div>
-            ))}
+          <div className="ons-spotlight__card" data-reveal style={stagger(1)}>
+            <span className="ons-label ons-label--muted">Plans</span>
+            <strong className="ons-spotlight__price">Free <span>to start</span></strong>
+            <p>Basic is free for up to 50 products, with no card needed. Paid plans from {formatGbp(cheapest)} a month when you need more.</p>
+            <Link className="ons-link-blue" to="/products/sellerhq/pricing">Compare plans <span aria-hidden="true">→</span></Link>
           </div>
         </div>
-      </section>
-
-      <section className="ons-section ons-section--soft">
-        <div className="ons-container">
+        <div className="ons-container" style={{ marginTop: 32 }}>
           <FoundingBanner compact />
-          <div className="ons-section-head ons-center">
-            <p className="ons-eyebrow">Pricing</p>
-            <h2 className="ons-h2">Every account starts on Basic.</h2>
-            <p className="ons-lead">
-              Create SellerHQ for free, put real stock into the system, then upgrade from inside SellerHQ if a higher plan solves a real constraint.
-            </p>
-          </div>
-          <div className="ons-stat-grid">
-            {PLANS.map((plan) => (
-              <div className="ons-stat" key={plan.id}>
-                <strong>{plan.monthlyPrice === 0 ? 'Free' : formatGbp(plan.monthlyPrice)}</strong>
-                <span>{plan.name}{plan.monthlyPrice === 0 ? '' : ' / month'}</span>
-              </div>
-            ))}
-          </div>
-          <div className="ons-center" style={{ marginTop: 28 }}>
-            <Link className="ons-btn ons-btn--secondary" to="/products/sellerhq/pricing">Compare plan limits and features →</Link>
-          </div>
         </div>
       </section>
 
       <section className="ons-section">
         <div className="ons-container">
-          <div className="ons-section-head">
-            <p className="ons-eyebrow">Latest update</p>
-            <h2 className="ons-h2">What changed recently</h2>
+          <div className="ons-final" data-reveal>
+            <div>
+              <h2 className="ons-final__title">Got a business that deserves better online?</h2>
+              <p>Tell us about it. We’ll reply within 2 working days to book a free 20-minute call.</p>
+            </div>
+            <div className="ons-row">
+              <Link className="ons-btn ons-btn--lime ons-btn--lg" to="/services#enquire">Start a project</Link>
+              <Link className="ons-btn ons-btn--sweep ons-btn--lg" to="/services#examples">See example sites</Link>
+            </div>
           </div>
-          <div className="ons-update-grid">
-            <article className="ons-update-card">
-              <span>{latestUpdate.date} · {latestUpdate.product}</span>
-              <h3>{latestUpdate.title}</h3>
-              <p>{latestUpdate.summary}</p>
-            </article>
-          </div>
-          <div className="ons-row" style={{ marginTop: 24 }}>
-            <Link className="ons-btn ons-btn--secondary" to="/updates">View release updates →</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="ons-section">
-        <div className="ons-container">
-          <Cta
-            title="Ready to see your real profit?"
-            text="SellerHQ Basic is free, supports up to 50 products and does not require a payment card to start."
-          >
-            <a className="ons-btn ons-btn--light ons-btn--lg" href={`${APP_URL}/register`}>Start free on Basic →</a>
-            <Link className="ons-btn ons-btn--outline-light ons-btn--lg" to="/products/sellerhq">Explore SellerHQ</Link>
-          </Cta>
         </div>
       </section>
     </>

@@ -335,7 +335,7 @@ export default function Services() {
 
       <section className="ons-page-hero">
         <div className="ons-container">
-          <p className="ons-eyebrow">ONSoftware services</p>
+          <p className="ons-eyebrow">Studio</p>
           <h1 className="ons-h1">Websites, shops and branding for small businesses.</h1>
           <p className="ons-lead">
             Fixed quotes, straightforward terms and a site you own. Starter websites from £450, with optional monthly care from £25.

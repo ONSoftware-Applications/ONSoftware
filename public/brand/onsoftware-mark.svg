@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 116" role="img" aria-label="ONSoftware">
+<path d="M 24.3 73.0 A 38 38 0 1 1 38.2 91.1" fill="none" stroke="#0B1B33" stroke-width="20"/>
+<rect x="24" y="81" width="10" height="10" fill="#2F6BFF"/>
+<rect x="12" y="93" width="9" height="9" fill="#0B1B33"/>
+<rect x="27" y="98" width="7" height="7" fill="#2F6BFF"/>
+<rect x="3" y="106" width="6" height="6" fill="#0B1B33"/>
+<polygon points="116,108 116,12 136,12 164,72 164,12 184,12 184,108 164,108 136,48 136,108" fill="#2F6BFF"/>
+</svg>

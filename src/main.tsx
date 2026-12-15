@@ -5,6 +5,7 @@ import App from './App'
 import './styles/tokens.css'
 import './styles/site.css'
 import './styles/launch.css'
+import './styles/brand.css'
 
 const storedTheme = localStorage.getItem('ons-theme')
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -16,9 +17,8 @@ const initialTheme =
       : 'light'
 
 document.documentElement.dataset.theme = initialTheme
-document
-  .querySelector('meta[name="theme-color"]')
-  ?.setAttribute('content', initialTheme === 'dark' ? '#07111f' : '#f7f9fc')
+// The header is always night navy, so the browser bar matches it in both themes.
+document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#070e1a')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
