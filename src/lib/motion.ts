@@ -46,7 +46,9 @@ export function useScrollReveal(): void {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-in')
+            // An attribute, not a class: React rewrites className whenever a component
+            // re-renders (toggles, active buttons), which would hide the block again.
+            entry.target.setAttribute('data-in', '')
             io.unobserve(entry.target)
           }
         }
@@ -56,7 +58,7 @@ export function useScrollReveal(): void {
 
     const watch = (scope: ParentNode) => {
       tagAutoReveal(scope)
-      scope.querySelectorAll('[data-reveal]:not(.is-in), [data-auto-reveal]:not(.is-in)').forEach((el) => io.observe(el))
+      scope.querySelectorAll('[data-reveal]:not([data-in]), [data-auto-reveal]:not([data-in])').forEach((el) => io.observe(el))
     }
     watch(document)
 

@@ -118,8 +118,8 @@ section[id] { scroll-margin-top: 88px; }
 
 /* ---------- Scroll reveal (only when JS has switched motion on) ---------- */
 .ons-motion [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .6s var(--ons-ease-out), transform .6s var(--ons-ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
-.ons-motion [data-reveal].is-in { opacity: 1; transform: none; }
-.ons-motion .ons-door[data-reveal].is-in:hover { transform: translateY(-6px); transition-delay: 0s; }
+.ons-motion [data-reveal][data-in] { opacity: 1; transform: none; }
+.ons-motion .ons-door[data-reveal][data-in]:hover { transform: translateY(-6px); transition-delay: 0s; }
 
 /* ---------- Dark stage sections ---------- */
 .ons-stage {
@@ -360,8 +360,8 @@ section[id] { scroll-margin-top: 88px; }
 
 /* Pages other than the homepage: auto-tagged scroll reveal (see useScrollReveal). */
 .ons-motion [data-auto-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .6s var(--ons-ease-out), transform .6s var(--ons-ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
-.ons-motion [data-auto-reveal].is-in { opacity: 1; transform: none; }
-.ons-motion .ons-card[data-auto-reveal].is-in:hover, .ons-motion .ons-roadmap__item[data-auto-reveal].is-in:hover { transform: translateY(-4px); transition-delay: 0s; }
+.ons-motion [data-auto-reveal][data-in] { opacity: 1; transform: none; }
+.ons-motion .ons-card[data-auto-reveal][data-in]:hover, .ons-motion .ons-roadmap__item[data-auto-reveal][data-in]:hover { transform: translateY(-4px); transition-delay: 0s; }
 
 @media (prefers-reduced-motion: reduce) {
   .ons-page-hero::after, .ons-hero--dark::after, .ons-cta::after,
@@ -376,3 +376,11 @@ section[id] { scroll-margin-top: 88px; }
 /* Four cards read better as two pairs than as three plus one. */
 @media (min-width: 861px) { .ons-feature-grid--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ons-home-head .ons-eyebrow { margin: 0; }
+
+/* Spacing: two sections with the same background in a row share one gap instead of two. */
+.ons-section:not(.ons-section--soft):not(.ons-stage) + .ons-section:not(.ons-section--soft):not(.ons-stage),
+.ons-section--soft + .ons-section--soft { padding-top: 0; }
+/* The last section's own padding is enough above the footer. */
+.ons-footer { margin-top: 0; }
+/* Left-aligned section headings start at the left edge, not in an off-centre box. */
+.ons-section-head:not(.ons-center) { margin-left: 0; }
