@@ -10,16 +10,20 @@ export default function Products() {
     <>
       <PageMeta
         title={pageTitle('Products')}
-        description="Explore ONSoftware products. SellerHQ is available now, with future tools added as ONSoftware expands into new operational workflows."
+        description="Software from ONSoftware: SellerHQ, the back office for UK resellers, and the free reseller profit calculator."
       />
 
       <section className="ons-page-hero">
         <div className="ons-container">
-          <p className="ons-eyebrow">ONSoftware products</p>
-          <h1 className="ons-h1">Software built around specific operational jobs.</h1>
+          <p className="ons-eyebrow">Products</p>
+          <h1 className="ons-h1">We build the tools you run on.</h1>
           <p className="ons-lead">
-            ONSoftware builds focused tools for repetitive, fragmented work. SellerHQ is available now for resellers, and this page will grow as new products move from development into real use.
+            Software for the jobs small businesses repeat every day. SellerHQ is live for UK resellers, the profit calculator is free for anyone, and more tools will follow as they prove themselves in real use.
           </p>
+          <div className="ons-hero__cta">
+            <Link className="ons-btn ons-btn--primary ons-btn--lg" to="/products/sellerhq">Meet SellerHQ</Link>
+            <Link className="ons-btn ons-btn--secondary ons-btn--lg" to="/tools/profit-calculator">Try the profit calculator</Link>
+          </div>
         </div>
       </section>
 

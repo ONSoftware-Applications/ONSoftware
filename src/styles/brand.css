@@ -259,3 +259,116 @@ section[id] { scroll-margin-top: 88px; }
 
 /* Fewer drifting pixels on phones, so none sit over the headline. */
 @media (max-width: 640px) { .ons-pixels__px:nth-child(n+5) { display: none; } .ons-pixels { opacity: .7; } }
+
+/* =========================================================
+ * Shared pages: every page hero, CTA panel and card picks up the new look.
+ * ========================================================= */
+
+/* Page heroes become dark stages with a pixel cluster in the corner. */
+.ons-page-hero, .ons-hero--dark {
+  background-color: var(--ons-night);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  border-bottom: 0;
+  color: var(--ons-night-soft);
+}
+.ons-page-hero::after, .ons-hero--dark::after {
+  content: '';
+  position: absolute;
+  right: clamp(24px, 8vw, 120px);
+  bottom: clamp(28px, 6vw, 72px);
+  left: auto;
+  top: auto;
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ons-lime);
+  box-shadow: -22px 22px 0 -2px var(--ons-brand), 10px 34px 0 -4px var(--ons-lime), -40px 44px 0 -5px rgba(255, 255, 255, .5);
+  animation: ons-drift 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.ons-page-hero .ons-h1, .ons-hero--dark .ons-h1, .ons-hero--dark .ons-hero__title { color: #fff; }
+.ons-page-hero .ons-eyebrow, .ons-hero--dark .ons-eyebrow { color: var(--ons-lime); }
+.ons-page-hero .ons-lead, .ons-hero--dark .ons-hero__lead, .ons-hero--dark .ons-hero__proof { color: var(--ons-night-soft); }
+.ons-page-hero a:not(.ons-btn) { color: var(--ons-lime); }
+.ons-page-hero .ons-muted { color: var(--ons-night-faint); }
+
+/* Hero content rises in, one line after another. */
+.ons-page-hero .ons-container > *, .ons-page-hero .ons-container > div > *, .ons-hero--dark .ons-hero__inner > div > * { animation: ons-fade-up .7s var(--ons-ease-out) both; }
+.ons-page-hero .ons-container > *:nth-child(2), .ons-page-hero .ons-container > div > *:nth-child(2), .ons-hero--dark .ons-hero__inner > div > *:nth-child(2) { animation-delay: .08s; }
+.ons-page-hero .ons-container > *:nth-child(3), .ons-page-hero .ons-container > div > *:nth-child(3), .ons-hero--dark .ons-hero__inner > div > *:nth-child(3) { animation-delay: .16s; }
+.ons-page-hero .ons-container > *:nth-child(n+4), .ons-page-hero .ons-container > div > *:nth-child(n+4), .ons-hero--dark .ons-hero__inner > div > *:nth-child(n+4) { animation-delay: .24s; }
+
+/* Buttons on dark: primary becomes lime, secondary/outline become the sweep. */
+.ons-page-hero .ons-btn--primary, .ons-hero--dark .ons-btn--light, .ons-cta .ons-btn--light, .ons-cta .ons-btn--primary {
+  background: var(--ons-lime); color: var(--ons-night); border-color: var(--ons-lime); box-shadow: none;
+}
+.ons-page-hero .ons-btn--primary:hover, .ons-hero--dark .ons-btn--light:hover, .ons-cta .ons-btn--light:hover, .ons-cta .ons-btn--primary:hover {
+  background: var(--ons-lime-strong); box-shadow: 0 12px 30px rgba(200, 245, 90, .28);
+}
+.ons-page-hero .ons-btn--secondary, .ons-hero--dark .ons-btn--outline-light, .ons-cta .ons-btn--outline-light, .ons-cta .ons-btn--secondary {
+  color: var(--ons-night-ink);
+  border-color: rgba(255, 255, 255, .3);
+  background: linear-gradient(90deg, var(--ons-lime) 50%, transparent 50%) 100% 0 / 200% 100% no-repeat;
+  background-origin: border-box;
+  transition: background-position .35s var(--ons-ease-out), color .2s ease .1s, border-color .2s;
+}
+.ons-page-hero .ons-btn--secondary:hover, .ons-hero--dark .ons-btn--outline-light:hover, .ons-cta .ons-btn--outline-light:hover, .ons-cta .ons-btn--secondary:hover {
+  background-position: 0 0; color: var(--ons-night); border-color: var(--ons-lime);
+}
+
+/* Call-to-action panels match the homepage's final panel. */
+.ons-cta {
+  background-color: var(--ons-night);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  box-shadow: none;
+}
+.ons-cta::after {
+  right: 36px; bottom: 32px; top: auto; width: 14px; height: 14px; border: 0; border-radius: 0;
+  background: var(--ons-lime);
+  box-shadow: -22px 22px 0 -2px var(--ons-brand), 10px 34px 0 -4px var(--ons-lime);
+  animation: ons-drift 7s ease-in-out infinite;
+}
+.ons-cta__text { color: var(--ons-night-soft); }
+
+/* Cards lift on hover. */
+.ons-card, .ons-plan, .ons-roadmap__item, .ons-product-card, .ons-update-card {
+  transition: transform .3s var(--ons-ease-out), box-shadow .3s, border-color .3s;
+}
+.ons-card:hover, .ons-roadmap__item:hover, .ons-product-card:hover, .ons-update-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--ons-brand) 40%, var(--ons-line));
+  box-shadow: 0 22px 44px rgba(47, 107, 255, .14);
+}
+
+/* Form fields glow on focus. */
+.ons-section input:focus-visible, .ons-section textarea:focus-visible, .ons-section select:focus-visible {
+  outline: none;
+  border-color: var(--ons-brand);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ons-brand) 22%, transparent);
+  transition: box-shadow .2s, border-color .2s;
+}
+
+/* Eyebrows across the site use the label style. */
+.ons-section .ons-eyebrow { color: var(--ons-brand); }
+
+/* Pages other than the homepage: auto-tagged scroll reveal (see useScrollReveal). */
+.ons-motion [data-auto-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .6s var(--ons-ease-out), transform .6s var(--ons-ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+.ons-motion [data-auto-reveal].is-in { opacity: 1; transform: none; }
+.ons-motion .ons-card[data-auto-reveal].is-in:hover, .ons-motion .ons-roadmap__item[data-auto-reveal].is-in:hover { transform: translateY(-4px); transition-delay: 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ons-page-hero::after, .ons-hero--dark::after, .ons-cta::after,
+  .ons-page-hero .ons-container > *, .ons-page-hero .ons-container > div > *, .ons-hero--dark .ons-hero__inner > div > * { animation: none !important; }
+  .ons-card:hover, .ons-roadmap__item:hover, .ons-product-card:hover, .ons-update-card:hover { transform: none; }
+}
+
+/* About hero: the new mark in place of the old badge. */
+.ons-about-mark { width: min(320px, 100%); justify-self: center; }
+@media (max-width: 860px) { .ons-about-mark { width: min(220px, 60vw); justify-self: start; } }

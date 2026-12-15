@@ -6,6 +6,30 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
+ * Blocks on ordinary pages that fade up as they scroll in, without each page
+ * having to mark them: section headings, the items of any grid, split panels
+ * and call-to-action panels. The homepage marks its own with `data-reveal`.
+ */
+const AUTO_REVEAL = [
+  'main .ons-section .ons-section-head',
+  'main .ons-section [class*="-grid"] > *',
+  'main .ons-section .ons-roadmap > *',
+  'main .ons-section .ons-showcase > *',
+  'main .ons-section .ons-split-panel > *',
+  'main .ons-section .ons-cta',
+  'main .ons-section .ons-faq',
+].join(', ')
+
+function tagAutoReveal(scope: ParentNode): void {
+  scope.querySelectorAll<HTMLElement>(AUTO_REVEAL).forEach((el) => {
+    if (el.hasAttribute('data-auto-reveal') || el.closest('[data-reveal]')) return
+    el.setAttribute('data-auto-reveal', '')
+    const index = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0
+    el.style.setProperty('--i', String(Math.min(index, 5)))
+  })
+}
+
+/**
  * Fades elements marked with `data-reveal` up into view as they scroll in.
  * Watches the whole page, including content from lazily loaded routes.
  * Hidden states only apply once `html.ons-motion` is set, so without
@@ -31,7 +55,8 @@ export function useScrollReveal(): void {
     )
 
     const watch = (scope: ParentNode) => {
-      scope.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el) => io.observe(el))
+      tagAutoReveal(scope)
+      scope.querySelectorAll('[data-reveal]:not(.is-in), [data-auto-reveal]:not(.is-in)').forEach((el) => io.observe(el))
     }
     watch(document)
 
@@ -40,7 +65,7 @@ export function useScrollReveal(): void {
         mutation.addedNodes.forEach((node) => {
           if (node instanceof Element) {
             if (node.matches('[data-reveal]')) io.observe(node)
-            watch(node)
+            watch(node.parentElement ?? node)
           }
         })
       }

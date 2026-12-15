@@ -41,7 +41,7 @@ const routes = [
   {
     path: '/products',
     title: title('Products'),
-    description: 'Explore ONSoftware products. SellerHQ is available now, with future tools added as ONSoftware expands into new operational workflows.',
+    description: 'Software from ONSoftware: SellerHQ, the back office for UK resellers, and the free reseller profit calculator.',
   },
   {
     path: '/products/sellerhq',
@@ -74,7 +74,7 @@ const routes = [
   {
     path: '/about',
     title: title('About'),
-    description: 'About ONSoftware — a UK software studio building focused digital tools around real operational problems.',
+    description: 'About ONSoftware: a small studio in Middlewich, Cheshire, building websites and online shops for small businesses, and software like SellerHQ.',
   },
   {
     path: '/updates',
