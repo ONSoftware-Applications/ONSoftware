@@ -391,13 +391,13 @@ export default function Services() {
               <li>Ongoing website management and social media</li>
             </ul>
             <div className="ons-hero__cta">
-              <a className="ons-btn ons-btn--secondary" href="https://www.vicariousclothing.co.uk" target="_blank" rel="noreferrer">
+              <a className="ons-btn ons-btn--secondary" href="https://vicariousclothing.co.uk" target="_blank" rel="noreferrer">
                 Visit vicariousclothing.co.uk ↗
               </a>
               <a className="ons-btn ons-btn--primary" href="#enquire">Start your project</a>
             </div>
           </div>
-          <a className="ons-case__shot" href="https://www.vicariousclothing.co.uk" target="_blank" rel="noreferrer" aria-label="Vicarious Clothing website">
+          <a className="ons-case__shot" href="https://vicariousclothing.co.uk" target="_blank" rel="noreferrer" aria-label="Vicarious Clothing website">
             <img
               src="https://vicariousclothing.co.uk/opengraph-image"
               alt="Vicarious Clothing: curated clothing, ready to go again"
