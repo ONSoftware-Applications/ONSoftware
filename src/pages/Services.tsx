@@ -107,6 +107,23 @@ const CARE_PLANS = [
   },
 ]
 
+const EXAMPLE_SITES = [
+  {
+    name: 'Halden Electrical',
+    type: 'Electrician · Starter website',
+    summary: 'Bold, trust-first design with services, accreditations, service areas and a quick quote form.',
+    url: 'https://electrician.example.onsoftware.uk',
+    image: '/images/examples/electrician.jpg',
+  },
+  {
+    name: 'Willow & Wag',
+    type: 'Dog groomer · Starter website',
+    summary: 'Warm, friendly design with a price list by dog size, gallery, opening hours and a booking form.',
+    url: 'https://groomer.example.onsoftware.uk',
+    image: '/images/examples/groomer.jpg',
+  },
+]
+
 const STEPS = [
   { title: 'Free 20-minute call', text: 'Tell us about your business and what you need. No obligation.' },
   { title: 'Fixed quote', text: 'You get a written quote with exactly what’s included, the price and the dates.' },
@@ -411,7 +428,37 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="ons-section ons-section--soft">
+      <section className="ons-section ons-section--soft" id="examples">
+        <div className="ons-container">
+          <div className="ons-section-head ons-center">
+            <p className="ons-eyebrow">Example sites</p>
+            <h2 className="ons-h2">See what a Starter website looks like.</h2>
+            <p className="ons-lead">
+              Two complete example sites for made-up local businesses. Click through every page, try them on your phone, and picture your own business in their place.
+            </p>
+          </div>
+          <div className="ons-examples">
+            {EXAMPLE_SITES.map((site) => (
+              <a key={site.url} className="ons-example" href={site.url} target="_blank" rel="noreferrer">
+                <span className="ons-example__shot">
+                  <img src={site.image} alt={`${site.name} example website homepage`} width={1280} height={800} loading="lazy" />
+                </span>
+                <span className="ons-example__body">
+                  <span className="ons-example__type">{site.type}</span>
+                  <strong className="ons-example__name">{site.name}</strong>
+                  <span className="ons-example__text">{site.summary}</span>
+                  <span className="ons-example__link">View the example site ↗</span>
+                </span>
+              </a>
+            ))}
+          </div>
+          <p className="ons-examples__note">
+            These businesses are fictional, so their contact forms don’t send anything. Each is our Starter website package, with its own design.
+          </p>
+        </div>
+      </section>
+
+      <section className="ons-section">
         <div className="ons-container">
           <div className="ons-section-head ons-center">
             <p className="ons-eyebrow">Website care</p>
@@ -437,7 +484,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="ons-section">
+      <section className="ons-section ons-section--soft">
         <div className="ons-container">
           <div className="ons-section-head ons-center">
             <p className="ons-eyebrow">How it works</p>
@@ -454,7 +501,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="ons-section ons-section--soft">
+      <section className="ons-section">
         <div className="ons-container ons-split-panel">
           <div>
             <p className="ons-eyebrow">Working with us</p>
@@ -471,7 +518,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="ons-section" id="enquire">
+      <section className="ons-section ons-section--soft" id="enquire">
         <div className="ons-container ons-enquiry-wrap">
           <div className="ons-section-head">
             <p className="ons-eyebrow">Get a free quote</p>
@@ -482,7 +529,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="ons-section ons-section--soft">
+      <section className="ons-section">
         <div className="ons-container">
           <div className="ons-section-head ons-center">
             <p className="ons-eyebrow">Questions</p>
