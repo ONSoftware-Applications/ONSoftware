@@ -372,3 +372,7 @@ section[id] { scroll-margin-top: 88px; }
 /* About hero: the new mark in place of the old badge. */
 .ons-about-mark { width: min(320px, 100%); justify-self: center; }
 @media (max-width: 860px) { .ons-about-mark { width: min(220px, 60vw); justify-self: start; } }
+
+/* Four cards read better as two pairs than as three plus one. */
+@media (min-width: 861px) { .ons-feature-grid--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ons-home-head .ons-eyebrow { margin: 0; }

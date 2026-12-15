@@ -46,7 +46,7 @@ export default function About() {
 
       <section className="ons-section">
         <div className="ons-container">
-          <div className="ons-section-head">
+          <div className="ons-home-head">
             <p className="ons-eyebrow">What we do</p>
             <h2 className="ons-h2">Two sides, one studio.</h2>
           </div>
@@ -73,7 +73,7 @@ export default function About() {
             <p className="ons-eyebrow">How we work</p>
             <h2 className="ons-h2">Straightforward, from the first message.</h2>
           </div>
-          <div className="ons-feature-grid">
+          <div className="ons-feature-grid ons-feature-grid--pairs">
             {VALUES.map((value) => (
               <article className="ons-card" key={value.title}>
                 <h3 className="ons-card__title ons-h3">{value.title}</h3>
