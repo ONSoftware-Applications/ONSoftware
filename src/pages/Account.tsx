@@ -26,7 +26,7 @@ export default function Account() {
               <span className="ons-badge ons-badge--live"><span className="ons-badge__dot" />Available now</span>
             </div>
             <h2 className="ons-product__title ons-h2">SellerHQ</h2>
-            <p className="ons-product__tagline">Inventory. Organize. Grow.</p>
+            <p className="ons-product__tagline">Stock. Sales. Real profit.</p>
             <p className="ons-product__desc">Sign in to manage your businesses, stock, sales, reports and subscription, or create a new Basic account without a payment card.</p>
             <div className="ons-product__foot">
               <div className="ons-row">

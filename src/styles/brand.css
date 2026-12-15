@@ -389,3 +389,11 @@ section[id] { scroll-margin-top: 88px; }
 :root { --ons-section: clamp(52px, 6vw, 84px); }
 .ons-home-hero { padding: clamp(56px, 7vw, 96px) 0 clamp(64px, 8vw, 104px); }
 .ons-page-hero { padding: clamp(60px, 7vw, 92px) 0 clamp(48px, 6vw, 72px); }
+
+/* SellerHQ page: the stock-box logo with its wordmark and tagline. */
+.ons-shq-stage { display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; background: #14213d; }
+.ons-shq-stage .ons-shq-stage__mark { width: clamp(120px, 16vw, 180px); height: auto; animation: ons-fade-up .8s var(--ons-ease-out) .2s both; }
+.ons-shq-stage__name { position: relative; margin: 6px 0 0; font-family: var(--ons-font-display); font-weight: 700; font-size: clamp(2.2rem, 4vw, 3.2rem); letter-spacing: -.04em; color: #fff; }
+.ons-shq-stage__name span { color: #fca311; }
+.ons-shq-stage__line { position: relative; margin: 0; font-family: var(--ons-font-mono); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ons-night-soft); }
+@media (prefers-reduced-motion: reduce) { .ons-shq-stage__mark { animation: none; } }

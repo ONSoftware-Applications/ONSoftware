@@ -108,8 +108,10 @@ export default function SellerHQ() {
               <span>No card required</span>
             </div>
           </div>
-          <div className="ons-product-brand-stage ons-product-brand-stage--dark">
-            <img src={BRAND_ASSETS.sellerHqLogo} alt="SellerHQ — Inventory. Organize. Grow." />
+          <div className="ons-product-brand-stage ons-product-brand-stage--dark ons-shq-stage">
+            <img className="ons-shq-stage__mark" src="/brand/sellerhq-mark-dark.svg" alt="" width={104} height={96} />
+            <p className="ons-shq-stage__name" aria-label="SellerHQ">Seller<span>HQ</span></p>
+            <p className="ons-shq-stage__line">Stock. Sales. Real profit.</p>
           </div>
         </div>
       </section>

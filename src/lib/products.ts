@@ -18,7 +18,7 @@ export const PRODUCTS: Product[] = [
     slug: 'sellerhq',
     name: 'SellerHQ',
     category: 'Reselling business management',
-    tagline: 'Inventory. Organize. Grow.',
+    tagline: 'Stock. Sales. Real profit.',
     description:
       'A purpose-built back office for resellers: inventory, listings, sales, expenses, reporting, forecasting and UK tax estimates in one place.',
     status: 'live',

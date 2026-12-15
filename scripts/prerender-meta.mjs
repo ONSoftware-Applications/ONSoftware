@@ -47,7 +47,7 @@ const routes = [
     path: '/products/sellerhq',
     title: title('SellerHQ'),
     description: 'SellerHQ by ONSoftware is a reselling back office for inventory, listings, sales, expenses, reporting, forecasting and UK tax estimates.',
-    imageAlt: 'SellerHQ — Inventory. Organize. Grow.',
+    imageAlt: 'SellerHQ — Stock. Sales. Real profit.',
     ...sellerHq,
   },
   {
